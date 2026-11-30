@@ -318,19 +318,19 @@ header-includes:
       font={\fontsize{11.5pt}{12pt}\selectfont\sffamily},
       after_label_space = {0em},
       before_space = {1\baselineskip},
-      after_space = {0.2\baselineskip}
+      after_space = {0.5\baselineskip}
     }
   - \DeclareBlockHeading{subsection}{2}{
       font={\fontsize{11pt}{11pt}\selectfont\sffamily},
       after_label_space = {0em},
       before_space = {0.7\baselineskip},
-      after_space = {0.2\baselineskip}
+      after_space = {0.5\baselineskip}
     }
   - \DeclareBlockHeading{subsubsection}{3}{
       font={\fontsize{11pt}{11pt}\selectfont\sffamily},
       after_label_space = {0em},
-      before_space = {0.5\baselineskip},
-      after_space = {0.2\baselineskip}
+      before_space = {0.7\baselineskip},
+      after_space = {0.5\baselineskip}
     }
     
   ### -----
@@ -721,7 +721,21 @@ header-includes:
   # レイアウト確認：本文に「\layout」を挿入するとレイアウト図を出力
   #- \usepackage{layout}
   # ----------------------------------------------------------
-  
+
+  # ----------------------------------------------------------  
+  # jlreqのバグ対策：見出しが入るとリストの要素間間隔がおかしくなるため
+  - |
+    ```{=latex}
+      \makeatletter
+      \newcommand{\FixListParskip}{%
+        \ifnum\@listdepth>0\relax
+          \setlength{\parskip}{\parsep}%
+        \fi
+        \AddToHookNext{para/before}{\FixListParskip}%
+      }
+      \AddToHookNext{para/before}{\FixListParskip}
+      \makeatother
+    ```
 ####################################################################################################
 # Header
   ## 見通しをよくするためYAMLヘッダのうちヘッダ情報だけ分離する
