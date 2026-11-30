@@ -422,7 +422,7 @@ header-includes:
       listparindent = 0em,
       topsep = 0.5\baselineskip,
       partopsep = 0\baselineskip,
-      itemsep = -0.3\baselineskip,
+      itemsep = 0\baselineskip,
       parsep = 0\baselineskip
     }
 
@@ -438,7 +438,7 @@ header-includes:
       listparindent = 0em,
       topsep = 0\baselineskip,
       partopsep = 0\baselineskip,
-      itemsep = -0.3\baselineskip,
+      itemsep = 0\baselineskip,
       parsep = 0\baselineskip
     }
 
@@ -454,7 +454,7 @@ header-includes:
       listparindent = 0em,
       topsep = 0\baselineskip,
       partopsep = 0\baselineskip,
-      itemsep = -0.3\baselineskip,
+      itemsep = 0\baselineskip,
       parsep = 0\baselineskip
     }
   # ----------------------------------------------------------
@@ -471,7 +471,7 @@ header-includes:
       listparindent = 0em,
       topsep = 0\baselineskip,
       partopsep = 0\baselineskip,
-      itemsep = -0.3\baselineskip,
+      itemsep = 0\baselineskip,
       parsep = 0\baselineskip
     }
 
@@ -487,7 +487,7 @@ header-includes:
       listparindent = 0em,
       topsep = 0\baselineskip,
       partopsep = 0\baselineskip,
-      itemsep = -0.3\baselineskip,
+      itemsep = 0\baselineskip,
       parsep = 0\baselineskip
     }
 
@@ -503,7 +503,7 @@ header-includes:
       listparindent = 0em,
       topsep = 0\baselineskip,
       partopsep = 0\baselineskip,
-      itemsep = -0.3\baselineskip,
+      itemsep = 0\baselineskip,
       parsep = 0\baselineskip
     }
 
