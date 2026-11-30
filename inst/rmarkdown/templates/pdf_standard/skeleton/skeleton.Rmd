@@ -525,8 +525,8 @@ header-includes:
       leftmargin = 6em,
       rightmargin = 0em,
       itemsep = 0\baselineskip,
-      itemindent = 0pt,
-      parsep = 0pt
+      itemindent = 0\baselineskip,
+      parsep = 0\baselineskip
     }
 
   # ----------------------------------------------------------
