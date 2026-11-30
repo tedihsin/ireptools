@@ -423,7 +423,7 @@ header-includes:
       topsep = 0.5\baselineskip,
       partopsep = 0\baselineskip,
       itemsep = -0.3\baselineskip,
-      parsep = 0pt
+      parsep = 0\baselineskip
     }
 
   # 第2レベル
