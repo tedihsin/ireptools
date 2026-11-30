@@ -42,6 +42,7 @@ knit: (function(input, ...) {
     ...,
     input,
     envir = globalenv(),
+    output_format = "all"
   );
   if(file.exists("custom_latex_writer.lua")) unlink("custom_latex_writer.lua")
  })
