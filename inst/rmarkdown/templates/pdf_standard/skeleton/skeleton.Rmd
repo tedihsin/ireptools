@@ -421,8 +421,8 @@ header-includes:
       itemindent = 0em,
       listparindent = 0em,
       topsep = 0.5\baselineskip,
-      partopsep = 0pt,
-      itemsep = 0\baselineskip,
+      partopsep = 0\baselineskip,
+      itemsep = -0.3\baselineskip,
       parsep = 0pt
     }
 
@@ -437,9 +437,9 @@ header-includes:
       itemindent = 0em,
       listparindent = 0em,
       topsep = 0\baselineskip,
-      partopsep = 0pt,
-      itemsep = 0\baselineskip,
-      parsep = 0pt
+      partopsep = 0\baselineskip,
+      itemsep = -0.3\baselineskip,
+      parsep = 0\baselineskip
     }
 
   # 第3レベル
@@ -453,9 +453,9 @@ header-includes:
       itemindent = 0em,
       listparindent = 0em,
       topsep = 0\baselineskip,
-      partopsep = 0pt,
-      itemsep = 0\baselineskip,
-      parsep = 0pt
+      partopsep = 0\baselineskip,
+      itemsep = -0.3\baselineskip,
+      parsep = 0\baselineskip
     }
   # ----------------------------------------------------------
   # 番号リストの設定
@@ -470,9 +470,9 @@ header-includes:
       itemindent = 0em,
       listparindent = 0em,
       topsep = 0\baselineskip,
-      partopsep = 0pt,
-      itemsep = 0\baselineskip,
-      parsep = 0pt
+      partopsep = 0\baselineskip,
+      itemsep = -0.3\baselineskip,
+      parsep = 0\baselineskip
     }
 
   # 第2レベル
@@ -486,9 +486,9 @@ header-includes:
       itemindent = 0em,
       listparindent = 0em,
       topsep = 0\baselineskip,
-      partopsep = 0pt,
-      itemsep = 0\baselineskip,
-      parsep = 0pt
+      partopsep = 0\baselineskip,
+      itemsep = -0.3\baselineskip,
+      parsep = 0\baselineskip
     }
 
   # 第3レベル
@@ -502,9 +502,9 @@ header-includes:
       itemindent = 0em,
       listparindent = 0em,
       topsep = 0\baselineskip,
-      partopsep = 0pt,
-      itemsep = 0\baselineskip,
-      parsep = 0pt
+      partopsep = 0\baselineskip,
+      itemsep = -0.3\baselineskip,
+      parsep = 0\baselineskip
     }
 
   # ----------------------------------------------------------
