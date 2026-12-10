@@ -803,7 +803,8 @@ knitr::opts_chunk$set(
   
   # 図のデフォルトの横幅（概ね一行の幅になるように設定）]
   # 図は基本的に行幅全体を使って描画し各チャンクではfig.heightやfig.aspで高さを調整するとよい
-  fig.width = 6.69
+  fig.width = 6.69,
+  fig.height = 4.00
 )
 
 # 出力フォーマットがPDF（Latex）の場合に埋め込む画像の出力をPDF(ベクター形式)とする
