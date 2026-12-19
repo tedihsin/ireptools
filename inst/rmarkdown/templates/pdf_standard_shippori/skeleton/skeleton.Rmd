@@ -125,6 +125,8 @@ header-includes:
   # ----------------------------------------------------------
   # lualatexで日本語フォント等を設定するパッケージを読み込み
   - \usepackage{luatexja-fontspec}
+  # 字形に欠損があればエラーで止める
+  - \tracinglostchars=5
   
   ## 欧文フォント
   # Noto Dashboardから「Noto Latin, Greek, Cyrillic（基本のNoto font）」をダウンロードする
@@ -136,32 +138,32 @@ header-includes:
   - |
     ```{=latex}
       \setmainfont[
-        YokoFeatures       = {JFM=jlreq},               % 横組み用フォントメトリック（jlreq準拠）
-        TateFeatures       = {JFM=jlreqv},              % 縦組み用フォントメトリック（jlreq準拠）
-        UprightFont        = * Regular,                 % 通常書体（* は末尾で指定するフォント名）
-        BoldFont           = {Shippori Mincho OTF Medium}, % 太字書体（明朝からゴシックに切り替え）
-        ItalicFont         = {Shippori Mincho OTF},       % イタリック書体
-        ItalicFeatures     = {FakeSlant = 0.33},        % 疑似イタリック（傾斜の程度）
-        BoldItalicFont     = {Zen Kaku Gothic New Medium}, % 太字イタリック書体
-        BoldItalicFeatures = {FakeSlant = 0.33}         % 疑似イタリック（太字書体を傾斜）
-        % BoldFeatures     = {FakeBold = 2},            % 疑似太字（数値が大きいほど太くなる）
-        % BoldItalicFeatures = {FakeBold = 2, FakeSlant = 0.33} % 疑似太字と疑似イタリックの併用
-      ]{Shippori Mincho OTF}                              % 基準となるフォントファミリ
+        YokoFeatures       = {JFM=jlreq},                         % 横組み用フォントメトリック（jlreq準拠）
+        TateFeatures       = {JFM=jlreqv},                        % 縦組み用フォントメトリック（jlreq準拠）
+        UprightFont        = * Regular,                           % 通常書体（* は末尾で指定するフォント名）
+        BoldFont           = {Shippori Mincho OTF Medium},        % 太字書体（明朝からゴシックに切り替え）
+        ItalicFont         = {Shippori Mincho OTF},               % イタリック書体
+        ItalicFeatures     = {FakeSlant = 0.33},                  % 疑似イタリック（傾斜の程度）
+        BoldItalicFont     = {Zen Kaku Gothic New Medium},        % 太字イタリック書体
+        BoldItalicFeatures = {FakeSlant = 0.33},                  % 疑似イタリック（太字書体を傾斜）
+        % BoldFeatures     = {FakeBold = 2},                      % 疑似太字（数値が大きいほど太くなる）
+        % BoldItalicFeatures = {FakeBold = 2, FakeSlant = 0.33}   % 疑似太字と疑似イタリックの併用
+      ]{Shippori Mincho OTF}                                      % 基準となるフォントファミリ
     ```
   - |
     ```{=latex}
       \setsansfont[
-        YokoFeatures       = {JFM=jlreq},               % 横組み用フォントメトリック（jlreq準拠）
-        TateFeatures       = {JFM=jlreqv},              % 縦組み用フォントメトリック（jlreq準拠）
-        UprightFont        = * Regular,                 % 通常書体（* は末尾で指定するフォント名）
-        BoldFont           = {Zen Kaku Gothic New Medium},   % 太字書体
-        ItalicFont         = {Zen Kaku Gothic New},        % イタリック書体
-        ItalicFeatures     = {FakeSlant = 0.33},        % 疑似イタリック（傾斜の程度）
-        BoldItalicFont     = {Zen Kaku Gothic New Medium},   % 太字イタリック書体
-        BoldItalicFeatures = {FakeSlant = 0.33}         % 疑似イタリック（太字書体を傾斜）
-        % BoldFeatures     = {FakeBold = 2},            % 疑似太字（数値が大きいほど太くなる）
-        % BoldItalicFeatures = {FakeBold = 2, FakeSlant = 0.33} % 疑似太字と疑似イタリックの併用
-      ]{Zen Kaku Gothic New}                               % 基準となるフォントファミリ
+        YokoFeatures       = {JFM=jlreq},                         % 横組み用フォントメトリック（jlreq準拠）
+        TateFeatures       = {JFM=jlreqv},                        % 縦組み用フォントメトリック（jlreq準拠）
+        UprightFont        = * Regular,                           % 通常書体（* は末尾で指定するフォント名）
+        BoldFont           = {Zen Kaku Gothic New Medium},        % 太字書体
+        ItalicFont         = {Zen Kaku Gothic New},               % イタリック書体
+        ItalicFeatures     = {FakeSlant = 0.33},                  % 疑似イタリック（傾斜の程度）
+        BoldItalicFont     = {Zen Kaku Gothic New Medium},        % 太字イタリック書体
+        BoldItalicFeatures = {FakeSlant = 0.33},                  % 疑似イタリック（太字書体を傾斜）
+        % BoldFeatures     = {FakeBold = 2},                      % 疑似太字（数値が大きいほど太くなる）
+        % BoldItalicFeatures = {FakeBold = 2, FakeSlant = 0.33}   % 疑似太字と疑似イタリックの併用
+      ]{Zen Kaku Gothic New}                                      % 基準となるフォントファミリ
     ```
   ## 日本語フォント設定
   # https://github.com/notofonts/noto-cjk/tree/main/Sans
@@ -173,32 +175,32 @@ header-includes:
   - |
     ```{=latex}
       \setmainjfont[
-        YokoFeatures       = {JFM=jlreq},               % 横組み用フォントメトリック（jlreq準拠）
-        TateFeatures       = {JFM=jlreqv},              % 縦組み用フォントメトリック（jlreq準拠）
-        UprightFont        = * Regular,                 % 通常書体（* は末尾で指定するフォント名）
-        BoldFont           = {Zen Kaku Gothic New Medium}, % 太字書体（明朝からゴシックに切り替え）
-        ItalicFont         = {Shippori Mincho OTF},       % イタリック書体
-        ItalicFeatures     = {FakeSlant = 0.33},        % 疑似イタリック（傾斜の程度）
-        BoldItalicFont     = {Zen Kaku Gothic New Medium}, % 太字イタリック書体
-        BoldItalicFeatures = {FakeSlant = 0.33}         % 疑似イタリック（太字書体を傾斜）
-        % BoldFeatures     = {FakeBold = 2},            % 疑似太字（数値が大きいほど太くなる）
-        % BoldItalicFeatures = {FakeBold = 2, FakeSlant = 0.33} % 疑似太字と疑似イタリックの併用
-      ]{Shippori Mincho OTF}                              % 基準となるフォントファミリ
+        YokoFeatures       = {JFM=jlreq},                         % 横組み用フォントメトリック（jlreq準拠）
+        TateFeatures       = {JFM=jlreqv},                        % 縦組み用フォントメトリック（jlreq準拠）
+        UprightFont        = * Regular,                           % 通常書体（* は末尾で指定するフォント名）
+        BoldFont           = {Zen Kaku Gothic New Medium},        % 太字書体（明朝からゴシックに切り替え）
+        ItalicFont         = {Shippori Mincho OTF},               % イタリック書体
+        ItalicFeatures     = {FakeSlant = 0.33},                  % 疑似イタリック（傾斜の程度）
+        BoldItalicFont     = {Zen Kaku Gothic New Medium},        % 太字イタリック書体
+        BoldItalicFeatures = {FakeSlant = 0.33},                  % 疑似イタリック（太字書体を傾斜）
+        % BoldFeatures     = {FakeBold = 2},                      % 疑似太字（数値が大きいほど太くなる）
+        % BoldItalicFeatures = {FakeBold = 2, FakeSlant = 0.33}   % 疑似太字と疑似イタリックの併用
+      ]{Shippori Mincho OTF}                                      % 基準となるフォントファミリ
     ```
   - |
     ```{=latex}
       \setsansjfont[
-        YokoFeatures       = {JFM=jlreq},               % 横組み用フォントメトリック（jlreq準拠）
-        TateFeatures       = {JFM=jlreqv},              % 縦組み用フォントメトリック（jlreq準拠）
-        UprightFont        = * Regular,                 % 通常書体（* は末尾で指定するフォント名）
-        BoldFont           = {Zen Kaku Gothic New Medium},   % 太字書体
-        ItalicFont         = {Zen Kaku Gothic New},        % イタリック書体
-        ItalicFeatures     = {FakeSlant = 0.33},        % 疑似イタリック（傾斜の程度）
-        BoldItalicFont     = {Zen Kaku Gothic New Medium},   % 太字イタリック書体
-        BoldItalicFeatures = {FakeSlant = 0.33}         % 疑似イタリック（太字書体を傾斜）
-        % BoldFeatures     = {FakeBold = 2},            % 疑似太字（数値が大きいほど太くなる）
-        % BoldItalicFeatures = {FakeBold = 2, FakeSlant = 0.33} % 疑似太字と疑似イタリックの併用
-      ]{Zen Kaku Gothic New}                               % 基準となるフォントファミリ
+        YokoFeatures       = {JFM=jlreq},                         % 横組み用フォントメトリック（jlreq準拠）
+        TateFeatures       = {JFM=jlreqv},                        % 縦組み用フォントメトリック（jlreq準拠）
+        UprightFont        = * Regular,                           % 通常書体（* は末尾で指定するフォント名）
+        BoldFont           = {Zen Kaku Gothic New Medium},        % 太字書体
+        ItalicFont         = {Zen Kaku Gothic New},               % イタリック書体
+        ItalicFeatures     = {FakeSlant = 0.33},                  % 疑似イタリック（傾斜の程度）
+        BoldItalicFont     = {Zen Kaku Gothic New Medium},        % 太字イタリック書体
+        BoldItalicFeatures = {FakeSlant = 0.33},                  % 疑似イタリック（太字書体を傾斜）
+        % BoldFeatures     = {FakeBold = 2},                      % 疑似太字（数値が大きいほど太くなる）
+        % BoldItalicFeatures = {FakeBold = 2, FakeSlant = 0.33}   % 疑似太字と疑似イタリックの併用
+      ]{Zen Kaku Gothic New}                                      % 基準となるフォントファミリ
     ```
 
   ## 和文と欧文の空きの調整
@@ -459,7 +461,7 @@ header-includes:
   - |
     ```{=latex}
       \setlist[description]{
-        font = \sffamily\mdseries,
+        font = \sffamily\bfseries,
         style = multiline,
         labelindent = 1em,
         labelwidth = 5em,

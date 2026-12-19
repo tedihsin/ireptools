@@ -125,6 +125,8 @@ header-includes:
   # ----------------------------------------------------------
   # lualatexで日本語フォント等を設定するパッケージを読み込み
   - \usepackage{luatexja-fontspec}
+  # 字形に欠損があればエラーで止める
+  - \tracinglostchars=5
   
   ## 欧文フォント
   # Noto Dashboardから「Noto Latin, Greek, Cyrillic（基本のNoto font）」をダウンロードする
@@ -136,11 +138,11 @@ header-includes:
   - |
     ```{=latex}
       \setmainfont[
-        UprightFont    = * Regular,       % 通常書体（* は末尾で指定するフォント名）
-        BoldFont       = * Medium,        % 太字書体
-        ItalicFont     = * Italic,        % イタリック書体
-        BoldItalicFont = * Medium Italic  % 太字イタリック書体
-      ]{Noto Serif}                       % 基準となるフォントファミリ
+        UprightFont    = * Regular,         % 通常書体（* は末尾で指定するフォント名）
+        BoldFont       = * Medium,          % 太字書体
+        ItalicFont     = * Italic,          % イタリック書体
+        BoldItalicFont = * Medium Italic,   % 太字イタリック書体
+      ]{Noto Serif}                         % 基準となるフォントファミリ
     ```
   ## 欧文・明朝系（Variableフォント用）
   # - |
@@ -154,11 +156,11 @@ header-includes:
   - |
     ```{=latex}
       \setsansfont[
-        UprightFont    = * Regular,       % 通常書体（* は末尾で指定するフォント名）
-        BoldFont       = * Medium,        % 太字書体
-        ItalicFont     = * Italic,        % イタリック書体
-        BoldItalicFont = * Medium Italic  % 太字イタリック書体
-      ]{Noto Sans}                        % 基準となるフォントファミリ
+        UprightFont    = * Regular,         % 通常書体（* は末尾で指定するフォント名）
+        BoldFont       = * Medium,          % 太字書体
+        ItalicFont     = * Italic,          % イタリック書体
+        BoldItalicFont = * Medium Italic,   % 太字イタリック書体
+      ]{Noto Sans}                          % 基準となるフォントファミリ
     ```
   ## 欧文・ゴシック系（Variableフォント用）
   # - |
@@ -179,17 +181,17 @@ header-includes:
   - |
     ```{=latex}
       \setmainjfont[
-        YokoFeatures       = {JFM=jlreq},               % 横組み用フォントメトリック（jlreq準拠）
-        TateFeatures       = {JFM=jlreqv},              % 縦組み用フォントメトリック（jlreq準拠）
-        UprightFont        = * Regular,                 % 通常書体（* は末尾で指定するフォント名）
-        BoldFont           = {Noto Sans CJK JP Medium}, % 太字書体（明朝からゴシックに切り替え）
-        ItalicFont         = {Noto Serif CJK JP},       % イタリック書体
-        ItalicFeatures     = {FakeSlant = 0.33},        % 疑似イタリック（傾斜の程度）
-        BoldItalicFont     = {Noto Sans CJK JP Medium}, % 太字イタリック書体
-        BoldItalicFeatures = {FakeSlant = 0.33}         % 疑似イタリック（太字書体を傾斜）
-        % BoldFeatures     = {FakeBold = 2},            % 疑似太字（数値が大きいほど太くなる）
-        % BoldItalicFeatures = {FakeBold = 2, FakeSlant = 0.33} % 疑似太字と疑似イタリックの併用
-      ]{Noto Serif CJK JP}                              % 基準となるフォントファミリ
+        YokoFeatures       = {JFM=jlreq},                         % 横組み用フォントメトリック（jlreq準拠）
+        TateFeatures       = {JFM=jlreqv},                        % 縦組み用フォントメトリック（jlreq準拠）
+        UprightFont        = * Regular,                           % 通常書体（* は末尾で指定するフォント名）
+        BoldFont           = {Noto Sans CJK JP Medium},           % 太字書体（明朝からゴシックに切り替え）
+        ItalicFont         = {Noto Serif CJK JP},                 % イタリック書体
+        ItalicFeatures     = {FakeSlant = 0.33},                  % 疑似イタリック（傾斜の程度）
+        BoldItalicFont     = {Noto Sans CJK JP Medium},           % 太字イタリック書体
+        BoldItalicFeatures = {FakeSlant = 0.33},                  % 疑似イタリック（太字書体を傾斜）
+        % BoldFeatures     = {FakeBold = 2},                      % 疑似太字（数値が大きいほど太くなる）
+        % BoldItalicFeatures = {FakeBold = 2, FakeSlant = 0.33}   % 疑似太字と疑似イタリックの併用
+      ]{Noto Serif CJK JP}                                        % 基準となるフォントファミリ
     ```
   ## 明朝フォント（Variableフォント用）
   # - |
@@ -210,17 +212,17 @@ header-includes:
   - |
     ```{=latex}
       \setsansjfont[
-        YokoFeatures       = {JFM=jlreq},               % 横組み用フォントメトリック（jlreq準拠）
-        TateFeatures       = {JFM=jlreqv},              % 縦組み用フォントメトリック（jlreq準拠）
-        UprightFont        = * Regular,                 % 通常書体（* は末尾で指定するフォント名）
-        BoldFont           = {Noto Sans CJK JP Medium}, % 太字書体
-        ItalicFont         = {Noto Sans CJK JP},        % イタリック書体
-        ItalicFeatures     = {FakeSlant = 0.33},        % 疑似イタリック（傾斜の程度）
-        BoldItalicFont     = {Noto Sans CJK JP Medium}, % 太字イタリック書体
-        BoldItalicFeatures = {FakeSlant = 0.33}         % 疑似イタリック（太字書体を傾斜）
-        % BoldFeatures     = {FakeBold = 2},            % 疑似太字（数値が大きいほど太くなる）
-        % BoldItalicFeatures = {FakeBold = 2, FakeSlant = 0.33} % 疑似太字と疑似イタリックの併用
-      ]{Noto Sans CJK JP}                               % 基準となるフォントファミリ
+        YokoFeatures       = {JFM=jlreq},                         % 横組み用フォントメトリック（jlreq準拠）
+        TateFeatures       = {JFM=jlreqv},                        % 縦組み用フォントメトリック（jlreq準拠）
+        UprightFont        = * Regular,                           % 通常書体（* は末尾で指定するフォント名）
+        BoldFont           = {Noto Sans CJK JP Medium},           % 太字書体
+        ItalicFont         = {Noto Sans CJK JP},                  % イタリック書体
+        ItalicFeatures     = {FakeSlant = 0.33},                  % 疑似イタリック（傾斜の程度）
+        BoldItalicFont     = {Noto Sans CJK JP Medium},           % 太字イタリック書体
+        BoldItalicFeatures = {FakeSlant = 0.33},                  % 疑似イタリック（太字書体を傾斜）
+        % BoldFeatures     = {FakeBold = 2},                      % 疑似太字（数値が大きいほど太くなる）
+        % BoldItalicFeatures = {FakeBold = 2, FakeSlant = 0.33}   % 疑似太字と疑似イタリックの併用
+      ]{Noto Sans CJK JP}                                         % 基準となるフォントファミリ
     ```
   ## ゴシックフォント（Variableフォント用）
   # - |
@@ -496,7 +498,7 @@ header-includes:
   - |
     ```{=latex}
       \setlist[description]{
-        font = \sffamily\mdseries,
+        font = \sffamily\bfseries,
         style = multiline,
         labelindent = 1em,
         labelwidth = 5em,
