@@ -1,0 +1,6 @@
+name: PDF Report (zen)
+description: |
+  | PDFレポート生成用標準テンプレート
+  | LuaLatex + jlreqドキュメントクラス
+  | Zen Old Mincho + Zen Kaku Gothic Newフォント
+create_dir: FALSE
