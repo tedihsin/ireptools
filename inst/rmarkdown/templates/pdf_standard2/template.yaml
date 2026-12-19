@@ -1,0 +1,6 @@
+name: PDF Report (shippori)
+description: |
+  | PDFレポート生成用標準テンプレート
+  | LuaLatex + jlreqドキュメントクラス
+  | Shippori明朝＋Zen Kaku Gothic Newフォント
+create_dir: FALSE

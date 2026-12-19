@@ -1,0 +1,893 @@
+---
+output:
+  pdf_document:
+    keep_tex: no
+    latex_engine: lualatex
+    number_sections: yes
+    toc: false
+    toc_depth: 2
+
+    ## Markdown拡張設定
+    # 見出しへのIDの自動付与を無効化
+    # jlreqの連続見出しの判定を妨げないようにする
+    md_extensions: "-auto_identifiers"
+
+    ## Pandocオプション
+    # カスタムLua writerを使用
+    pandoc_args: ['--to', 'custom_latex_writer.lua']
+
+# hyperrefパッケージのオプション
+hyperrefoptions:
+  - bookmarks=true    # PDFのしおりを生成する
+  - pdfpagemode=UseNone # PDFを開いたときにしおり等のサイドバーを表示しない
+
+# ドキュメントクラスはjlreqを利用する
+# https://tug.org/docs/latex/jlreq/jlreq-ja.html
+documentclass: jlreq
+classoption: 
+  - lualatex # LaTeXエンジン
+  - paper = a4paper # 用紙サイズ
+  - fontsize = 10pt # 欧文基準フォントのサイズ
+  - jafontsize = 10pt # 和文基準フォントサイズ
+  - baselineskip = 1.4em # 行送り：行間+文字の高さ
+  - | # 組み方：行頭に来る役物を前行に追い込む（アンダーバーが入るので記法に注意）
+    `hanging_punctuation`{=latex}
+  # - titlepage # 表紙を別ページに分離：タイトルの書式を調整する必要がある
+
+# 段落頭の字下げ：ドキュメントクラスの設定を使用する
+indent: true
+
+# Knitボタン押下時の挙動を変更
+## YAMLで指定したすべての出力形式をレンダリング
+## 正常終了時・エラー終了時ともに一時生成したLua writerを削除
+## rmarkdown::render()を直接実行した場合は削除されない
+knit: |-
+  (function(input, ...) {
+    lua_file <- file.path(dirname(normalizePath(input)), "custom_latex_writer.lua")
+    on.exit(unlink(lua_file), add = TRUE)
+    rmarkdown::render(
+      input = input,
+      ...,
+      envir = globalenv(),
+      output_format = "all"
+    )
+  })
+## ファイル名に日時を付与する場合
+#knit: |-
+#  (function(input, ...) {
+#    lua_file <- file.path(dirname(normalizePath(input)), "custom_latex_writer.lua")
+#    on.exit(unlink(lua_file), add = TRUE)
+#    rmarkdown::render(
+#      input = input,
+#      ...,
+#      output_file = paste0(
+#        xfun::sans_ext(basename(input)),
+#        "-",
+#        format(Sys.time(), "%Y-%m-%d_%H-%M-%S"),
+#        ".pdf"
+#      ),
+#      envir = globalenv()
+#    )
+#  })
+
+# ----------------------------------------------------------
+# # 参考文献
+# ## 文献データを指定
+# bibliography:
+#   - "****.bib"
+
+# # 文中の文献を文献リストにリンクするかどうか
+# link-citations: true
+
+# ## 文献リストや引用のフォーマット（XMLファイル）
+# ## 以下のサイトで編集できる：既存のファイルをアップロードして編集
+# ## https://editor.citationstyles.org/about/
+# ## cslファイルはパッケージに含めているがテンプレート利用時には自動的に展開されない
+# ## cslファイルが必要な場合はRコンソールで以下のコマンドを実行してパッケージからファイルをコピーすること
+# ## > file.copy(system.file("rmarkdown/templates/pdf_standard/resources/bibliography.csl", package = "ireptools"), ".")
+# citation-style: bibliography.csl
+
+# ## 末尾に参考文献リストをつけない場合
+# # suppress-bibliography: true 
+
+# ## 参考文献リストのセクションタイトル（第1レベルの見出しになる）
+# reference-section-title: 参考文献
+
+header-includes:
+  # ----------------------------------------------------------
+  # 紙面の余白設定
+  # geometryパッケージの読み込み：Documentclassでの設定より簡単
+  - \usepackage{geometry}
+  - |
+    ```{=latex}
+      \geometry{
+        top = 20truemm,
+        bottom = 20truemm,
+        left = 20truemm,
+        right = 20truemm,
+        headheight=14pt,
+        footskip = 10truemm
+      }
+    ```
+
+  # ----------------------------------------------------------
+  ## 段落頭の字下げ量（jlreqのデフォルトは1\zw）
+  # - \renewcommand{\jlreqparindent}{3\zw}
+  # - \AtBeginDocument{\setlength{\parindent}{\jlreqparindent}}
+  # ----------------------------------------------------------
+  
+  # ----------------------------------------------------------
+  ## 通常の本文段落間の余白
+  ## カスタムLua writerから呼び出す
+  - \newcommand{\ParagraphSep}{\par\addvspace{0.3\baselineskip}}
+  # ----------------------------------------------------------
+  
+  # ----------------------------------------------------------
+  # lualatexで日本語フォント等を設定するパッケージを読み込み
+  - \usepackage{luatexja-fontspec}
+  
+  ## 欧文フォント
+  # Noto Dashboardから「Noto Latin, Greek, Cyrillic（基本のNoto font）」をダウンロードする
+  # Releasesから「Noto Sans」と「Noto Serif」をダウンロードし、「full」または「googlefonts」をインストール
+  # 必要に応じてバリアブルフォントかスタティックフォントを選択し、以下の設定を調整する。
+  # バリアブルフォントにも対応しているが、一部表示の不具合があるためスタティックフォントの方がトラブルが少ない
+  # https://notofonts.github.io/
+  ## 欧文・明朝系（Staticフォント用）
+  - |
+    ```{=latex}
+      \setmainfont[
+        YokoFeatures       = {JFM=jlreq},               % 横組み用フォントメトリック（jlreq準拠）
+        TateFeatures       = {JFM=jlreqv},              % 縦組み用フォントメトリック（jlreq準拠）
+        UprightFont        = * Regular,                 % 通常書体（* は末尾で指定するフォント名）
+        BoldFont           = {Shippori Mincho OTF Medium}, % 太字書体（明朝からゴシックに切り替え）
+        ItalicFont         = {Shippori Mincho OTF},       % イタリック書体
+        ItalicFeatures     = {FakeSlant = 0.33},        % 疑似イタリック（傾斜の程度）
+        BoldItalicFont     = {Zen Kaku Gothic New Medium}, % 太字イタリック書体
+        BoldItalicFeatures = {FakeSlant = 0.33}         % 疑似イタリック（太字書体を傾斜）
+        % BoldFeatures     = {FakeBold = 2},            % 疑似太字（数値が大きいほど太くなる）
+        % BoldItalicFeatures = {FakeBold = 2, FakeSlant = 0.33} % 疑似太字と疑似イタリックの併用
+      ]{Shippori Mincho OTF}                              % 基準となるフォントファミリ
+    ```
+  - |
+    ```{=latex}
+      \setsansfont[
+        YokoFeatures       = {JFM=jlreq},               % 横組み用フォントメトリック（jlreq準拠）
+        TateFeatures       = {JFM=jlreqv},              % 縦組み用フォントメトリック（jlreq準拠）
+        UprightFont        = * Regular,                 % 通常書体（* は末尾で指定するフォント名）
+        BoldFont           = {Zen Kaku Gothic New Medium},   % 太字書体
+        ItalicFont         = {Zen Kaku Gothic New},        % イタリック書体
+        ItalicFeatures     = {FakeSlant = 0.33},        % 疑似イタリック（傾斜の程度）
+        BoldItalicFont     = {Zen Kaku Gothic New Medium},   % 太字イタリック書体
+        BoldItalicFeatures = {FakeSlant = 0.33}         % 疑似イタリック（太字書体を傾斜）
+        % BoldFeatures     = {FakeBold = 2},            % 疑似太字（数値が大きいほど太くなる）
+        % BoldItalicFeatures = {FakeBold = 2, FakeSlant = 0.33} % 疑似太字と疑似イタリックの併用
+      ]{Zen Kaku Gothic New}                               % 基準となるフォントファミリ
+    ```
+  ## 日本語フォント設定
+  # https://github.com/notofonts/noto-cjk/tree/main/Sans
+  # https://github.com/notofonts/noto-cjk/tree/main/Serif
+  # 「Language-specific」からスタティックフォントかバリアブルフォントを選んでインストール
+  # バリアブルフォントにも対応しているが、一部表示の不具合があるためスタティックフォントの方がトラブルが少ない
+  # \setmainjfont と \setsansjfont で明朝、ゴシックをそれぞれ設定する  
+  ## 明朝フォント（Staticフォント用）
+  - |
+    ```{=latex}
+      \setmainjfont[
+        YokoFeatures       = {JFM=jlreq},               % 横組み用フォントメトリック（jlreq準拠）
+        TateFeatures       = {JFM=jlreqv},              % 縦組み用フォントメトリック（jlreq準拠）
+        UprightFont        = * Regular,                 % 通常書体（* は末尾で指定するフォント名）
+        BoldFont           = {Zen Kaku Gothic New Medium}, % 太字書体（明朝からゴシックに切り替え）
+        ItalicFont         = {Shippori Mincho OTF},       % イタリック書体
+        ItalicFeatures     = {FakeSlant = 0.33},        % 疑似イタリック（傾斜の程度）
+        BoldItalicFont     = {Zen Kaku Gothic New Medium}, % 太字イタリック書体
+        BoldItalicFeatures = {FakeSlant = 0.33}         % 疑似イタリック（太字書体を傾斜）
+        % BoldFeatures     = {FakeBold = 2},            % 疑似太字（数値が大きいほど太くなる）
+        % BoldItalicFeatures = {FakeBold = 2, FakeSlant = 0.33} % 疑似太字と疑似イタリックの併用
+      ]{Shippori Mincho OTF}                              % 基準となるフォントファミリ
+    ```
+  - |
+    ```{=latex}
+      \setsansjfont[
+        YokoFeatures       = {JFM=jlreq},               % 横組み用フォントメトリック（jlreq準拠）
+        TateFeatures       = {JFM=jlreqv},              % 縦組み用フォントメトリック（jlreq準拠）
+        UprightFont        = * Regular,                 % 通常書体（* は末尾で指定するフォント名）
+        BoldFont           = {Zen Kaku Gothic New Medium},   % 太字書体
+        ItalicFont         = {Zen Kaku Gothic New},        % イタリック書体
+        ItalicFeatures     = {FakeSlant = 0.33},        % 疑似イタリック（傾斜の程度）
+        BoldItalicFont     = {Zen Kaku Gothic New Medium},   % 太字イタリック書体
+        BoldItalicFeatures = {FakeSlant = 0.33}         % 疑似イタリック（太字書体を傾斜）
+        % BoldFeatures     = {FakeBold = 2},            % 疑似太字（数値が大きいほど太くなる）
+        % BoldItalicFeatures = {FakeBold = 2, FakeSlant = 0.33} % 疑似太字と疑似イタリックの併用
+      ]{Zen Kaku Gothic New}                               % 基準となるフォントファミリ
+    ```
+
+  ## 和文と欧文の空きの調整
+  # 標準では空きがやや大きいため基準を0ptとして多少の伸び・詰めを許容する
+  - \renewcommand{\jlreqxkanjiskip}{0pt plus 0.1\zw minus 0.02\zw}
+  # ----------------------------------------------------------
+  
+  # ----------------------------------------------------------
+  # タイトル、著者、日付の書式設定をするパッケージ
+  ## 各要素の前後に挿入するコマンドを書くことで調整する
+  - \usepackage{titling}
+  ## タイトルの書式設定
+  - \pretitle{\begin{center}\fontsize{13pt}{14.5pt}\selectfont\sffamily\bfseries}
+  - \posttitle{\par\end{center}\vspace{1.2em}}
+  ## titlingパッケージはサブタイトルをサポートしないのでsubtitleを定義
+  ## posttitleにサブタイトルを配置する：上でタイトルの書式設定をした場合にコマンドの整合性に注意
+  ## [1]で引数を受け取り「#1」の位置にサブタイトルの文字を出力
+  ## 中央：center、右寄せ：flushright、左寄せ：flushleft
+  - \newcommand{\subtitle}[1]{
+      \posttitle{
+        \par\end{center}
+        \begin{center}\fontsize{12pt}{13pt}\selectfont#1\end{center}
+        \vspace{1.3em}
+      }
+    }
+
+  ## 著者と日付を右寄せ
+  - \preauthor{\begin{flushright}\fontsize{10pt}{11pt}\selectfont}
+  - \postauthor{\par\end{flushright}}
+  - \predate{\begin{flushright}\fontsize{10pt}{11pt}\selectfont}
+  - \postdate{\par\end{flushright}}
+
+  ## タイトル部分と本文の間隔調整
+  - \renewcommand{\maketitlehookd}{\vspace{0em}}
+
+  # タイトル、記名部分のレイアウト修正
+  # 冒頭の空白が大きいので少し余白を減らす
+  - \setlength{\droptitle}{-4em}
+  
+  ## 日付と著者の順序を入れ替え、未設定の要素は出力しない
+  # - \usepackage{etoolbox}
+  # - |
+  #   ```{=latex}
+  #     \makeatletter
+  #     \patchcmd{\@maketitle}
+  #       {{\@bspreauthor\@author\@bspostauthor}
+  #        \maketitlehookc
+  #        {\@bspredate\@date\@bspostdate}}
+  #       {%
+  #         \ifdefempty{\@date}{}{\par{\@bspredate\@date\@bspostdate}\par}%
+  #         \maketitlehookc
+  #         \ifdefempty{\@author}{}{\par{\@bspreauthor\@author\@bspostauthor}\par}%
+  #       }
+  #       {}{\PackageWarning{titling}{Failed to customize author and date}}
+  #     \makeatother
+  #   ```
+  # ----------------------------------------------------------
+
+  # ----------------------------------------------------------
+  # 見出し設定
+  ## サブセクションの表記を「1.1」からハイフン区切りに変更「1-1」
+  #- \renewcommand{\thesubsection}{\thesection--\arabic{subsection}}
+  
+  ## 見出しが連続する場合の前後の余白
+  # 章・節・項が連続する場合に見出し間の余白を調整する
+  # 同一レベル・隣接しないレベルの連続には特別な設定を設けない
+  - |
+    ```{=latex}
+      \SetBlockHeadingSpaces{
+        { % 章・節・項が連続する場合
+          _section{before_space = {1\baselineskip}, after_space = {0.2\baselineskip}},
+          _subsection{before_space = {0\baselineskip}, after_space = {0.2\baselineskip}},
+          _subsubsection{before_space = {0\baselineskip}, after_space = {0.5\baselineskip}}
+        }{ % 章・節が連続する場合
+          _section{before_space = {1\baselineskip}, after_space = {0.2\baselineskip}},
+          _subsection{before_space = {0\baselineskip}, after_space = {0.5\baselineskip}}
+        }{ % 節・項が連続する場合
+          _subsection{before_space = {0.7\baselineskip}, after_space = {0.2\baselineskip}},
+          _subsubsection{before_space = {0\baselineskip}, after_space = {0.5\baselineskip}}
+        }
+      }
+    ```
+
+  ## 通常の見出し定義
+  - |
+    ```{=latex}
+      % 第1レベル（章）
+      \DeclareBlockHeading{section}{1}{
+        font = {\fontsize{11.5pt}{12pt}\selectfont\sffamily\bfseries}, % 文字サイズ・行送り・書体
+        label_format = {\thesection.},                      % 見出し番号の書式
+        after_label_space = {0.5em},                        % 番号と見出し文字列の間隔
+        second_heading_text_indent = {0em},                 % 折り返し行の追加字下げ
+        before_space = {1\baselineskip},                    % 見出し前の余白
+        after_space = {0.5\baselineskip}                    % 見出し後の余白
+      }
+      % 第2レベル（節）
+      \DeclareBlockHeading{subsection}{2}{
+        font = {\fontsize{11pt}{11pt}\selectfont\sffamily\bfseries}, % 文字サイズ・行送り・書体
+        label_format = {\thesubsection.},                   % 見出し番号の書式
+        after_label_space = {0.5em},                        % 番号と見出し文字列の間隔
+        second_heading_text_indent = {0em},                 % 折り返し行の追加字下げ
+        before_space = {0.7\baselineskip},                  % 見出し前の余白
+        after_space = {0.5\baselineskip}                    % 見出し後の余白
+      }
+      % 第3レベル（項）
+      \DeclareBlockHeading{subsubsection}{3}{
+        font = {\fontsize{11pt}{11pt}\selectfont\sffamily}, % 文字サイズ・行送り・書体
+        label_format = {\thesubsubsection.},                % 見出し番号の書式
+        after_label_space = {0.5em},                        % 番号と見出し文字列の間隔
+        second_heading_text_indent = {0em},                 % 折り返し行の追加字下げ
+        before_space = {0.7\baselineskip},                  % 見出し前の余白
+        after_space = {0.5\baselineskip}                    % 見出し後の余白
+      }
+    ```
+
+  # セクション番号のフォーマットを変更するとき
+  #- \renewcommand{\thesection}{\arabic{section}}
+  # ----------------------------------------------------------
+
+  # ----------------------------------------------------------
+  # 箇条書き設定
+  - \usepackage{enumitem}
+  ## マークダウンで箇条書きを記述するとPandocが\tightlist{}を付与する
+  ## 抑制するためには各行の間に1行あければよいが、\tightlistの定義を空にして無効化
+  - \def\tightlist{}
+
+  # ----------------------------------------------------------
+  # jlreqのオプションでも設定できるが柔軟性確保のためenumitemで設定する
+  ## パラメータの説明
+  # label= 行頭記号・番号 / labelindent= ラベル位置の字下げ / labelwidth= ラベル領域幅 / labelsep= ラベルと本文の間隔
+  # leftmargin= リスト本文の左余白 / rightmargin= 右余白 / itemindent= 項目1行目の追加字下げ / listparindent= 項目内改段落の字下げ
+  # topsep= リスト前後の余白 / partopsep= 段落先頭で始まる場合の追加余白 / itemsep= 項目間隔 / parsep= 項目内の段落間隔
+  # style= descriptionの配置形式
+  # 「labelindent=!」は他の値から自動計算。leftmarginを増やせば左の余白が自動的に増える
+
+  # ----------------------------------------------------------
+  # 番号なしリストの設定
+  # 第1レベル
+  - |
+    ```{=latex}
+      \setlist[itemize, 1]{
+        label = $\bullet$,
+        labelindent = !,
+        labelwidth = 1em,
+        labelsep = 0.5em,
+        leftmargin = 2em,
+        rightmargin = 0em,
+        itemindent = 0em,
+        listparindent = 0em,
+        topsep = 0.5\baselineskip,
+        partopsep = 0\baselineskip,
+        itemsep = 0\baselineskip,
+        parsep = 0\baselineskip
+      }
+    ```
+  # 第2レベル
+  - |
+    ```{=latex}
+      \setlist[itemize, 2]{
+        label = $\circ$,
+        labelindent = !,
+        labelwidth = 1em,
+        labelsep = 0.5em,
+        leftmargin = 2em,
+        rightmargin = 0em,
+        itemindent = 0em,
+        listparindent = 0em,
+        topsep = 0\baselineskip,
+        partopsep = 0\baselineskip,
+        itemsep = 0\baselineskip,
+        parsep = 0\baselineskip
+      }
+    ```
+  # 第3レベル
+  - |
+    ```{=latex}
+      \setlist[itemize, 3]{
+        label = $\rhd$,
+        labelindent = !,
+        labelwidth = 1em,
+        labelsep = 0.5em,
+        leftmargin = 2em,
+        rightmargin = 0em,
+        itemindent = 0em,
+        listparindent = 0em,
+        topsep = 0\baselineskip,
+        partopsep = 0\baselineskip,
+        itemsep = 0\baselineskip,
+        parsep = 0\baselineskip
+      }
+    ```
+  # ----------------------------------------------------------
+  # 番号リストの設定
+  # 第1レベル
+  - |
+    ```{=latex}
+      \setlist[enumerate, 1]{
+        label = \arabic*.,
+        labelindent = !,
+        labelwidth = 2em,
+        labelsep = 0.5em,
+        leftmargin = 3em,
+        rightmargin = 0em,
+        itemindent = 0em,
+        listparindent = 0em,
+        topsep = 0\baselineskip,
+        partopsep = 0\baselineskip,
+        itemsep = 0\baselineskip,
+        parsep = 0\baselineskip
+      }
+    ```
+  # 第2レベル
+  - |
+    ```{=latex}
+      \setlist[enumerate, 2]{
+        label = (\alph*),
+        labelindent = !,
+        labelwidth = 2em,
+        labelsep = 0.5em,
+        leftmargin = 2.5em,
+        rightmargin = 0em,
+        itemindent = 0em,
+        listparindent = 0em,
+        topsep = 0\baselineskip,
+        partopsep = 0\baselineskip,
+        itemsep = 0\baselineskip,
+        parsep = 0\baselineskip
+      }
+    ```
+  # 第3レベル
+  - |
+    ```{=latex}
+      \setlist[enumerate, 3]{
+        label = \roman*.,
+        labelindent = !,
+        labelwidth = 2em,
+        labelsep = 0.5em,
+        leftmargin = 2.5em,
+        rightmargin = 0em,
+        itemindent = 0em,
+        listparindent = 0em,
+        topsep = 0\baselineskip,
+        partopsep = 0\baselineskip,
+        itemsep = 0\baselineskip,
+        parsep = 0\baselineskip
+      }
+    ```
+  # ----------------------------------------------------------
+  # 定義リストの設定
+  ## 以下の形式でラベルと定義を記述する
+  # 左余白はlabelindentで調整しleftmarginは自動計算
+  # -----
+  # ラベル1
+  # : 定義・・・・・
+  #        
+  # ラベル2
+  # : 定義・・・・・
+  - |
+    ```{=latex}
+      \setlist[description]{
+        font = \sffamily\mdseries,
+        style = multiline,
+        labelindent = 1em,
+        labelwidth = 5em,
+        labelsep = 1em,
+        leftmargin = !,
+        rightmargin = 1em,
+        itemsep = 0\baselineskip,
+        itemindent = 0\baselineskip,
+        parsep = 0\baselineskip
+      }
+    ```
+  # ----------------------------------------------------------
+
+  # ----------------------------------------------------------
+  # 図表のキャプション設定
+  - \usepackage{caption} 
+  ## 図・表のラベル
+  - \renewcommand{\figurename}{図}
+  - \renewcommand{\tablename}{表}
+
+  # 図表番号をセクション番号＋連番にする
+  ## セクションが変わるたびにカウンタをリセット
+  - \counterwithin*{equation}{section}
+  - \counterwithin*{figure}{section}
+  - \counterwithin*{table}{section}
+    
+  # 式番号の付け方
+  - \renewcommand{\theequation}{\thesection-\arabic{equation}}
+  # 図番号の付け方
+  - \renewcommand{\thefigure}{\thesection-\arabic{figure}}
+  # 表番号の付け方
+  - \renewcommand{\thetable}{\thesection-\arabic{table}}
+
+  # ラベルの後に余白を入れるための設定
+  # 定義のみ：実際に反映させるには\captionsetupに定義した名前を指定する
+  - \DeclareCaptionLabelFormat{MyLabel}{#1\hspace{0.25em}#2}
+  ## 図・表番号の後のカスタム区切り文字
+  # 以下のlabelsepでカスタム名を指定すると変更できる
+  - \DeclareCaptionLabelSeparator{MySep}{:\hspace{0.3em}}
+
+  # 図のキャプション設定
+  - |
+    ```{=latex}
+      \captionsetup[figure]{
+        format = hang,
+        labelformat = MyLabel,
+        % labelsep = colon,
+        labelsep = MySep,
+        aboveskip = 0.3\baselineskip,
+        belowskip = -0.5\baselineskip,
+        font = sf
+      }
+    ```
+  # 表のキャプション設定
+  - |
+    ```{=latex}
+      \captionsetup[table]{
+        format = hang,
+        labelformat = MyLabel,
+        % labelsep = colon,
+        labelsep = MySep,
+        aboveskip = 0\baselineskip,
+        belowskip = 0.3\baselineskip,
+        font = sf
+      }
+    ```
+
+  # ----------------------------------------------------------
+  ## tabularrayのキャプション設定
+  - \usepackage{tabularray}
+  ## ラベル名称と番号の書式
+  - \DeclareTblrTemplate{caption-tag}{default}{\tablename\hspace{0.25em}\thetable}
+  ## 番号とキャプション本文の区切り
+  - \DeclareTblrTemplate{caption-sep}{default}{:\hspace{0.3em}}
+  ## キャプションのフォント
+  - \SetTblrStyle{caption}{font=\sffamily}
+  ## 継続ヘッダのフォント
+  - \SetTblrStyle{middlehead, lasthead}{font=\sffamily}
+  ## 継続文字列をイタリック体にする
+  - \SetTblrStyle{conthead-text, contfoot}{font=\rmfamily\itshape}
+  ## 継続ページのヘッダを右寄せにする
+  ## キャプションと継続文字列が重なる場合は別の行に配置する
+  - |
+    ```{=latex}
+      % キャプションと継続文字列の幅を測定するためのボックス
+      \newsavebox{\TblrCaptionBox}
+      \newsavebox{\TblrContinuedBox}
+      \DeclareTblrTemplate{middlehead, lasthead}{default}{%
+        \sbox{\TblrCaptionBox}{%
+          \UseTblrTemplate{caption-tag}{default}%
+          \UseTblrTemplate{caption-sep}{default}%
+          \UseTblrTemplate{caption-text}{default}}%
+        \sbox{\TblrContinuedBox}{\UseTblrTemplate{conthead-text}{default}}%
+        \ifdim\dimexpr\wd\TblrCaptionBox+2\wd\TblrContinuedBox+1em\relax>\linewidth
+          \UseTblrTemplate{caption}{default}\par
+          \hbox to \linewidth{\hfil\usebox{\TblrContinuedBox}}%
+        \else
+          \hbox to \linewidth{\hfil\usebox{\TblrCaptionBox}\hfil\llap{\usebox{\TblrContinuedBox}}}%
+        \fi
+      }
+    ```
+  # ----------------------------------------------------------    
+
+  # ----------------------------------------------------------
+  # 図表の配置
+  - \usepackage{float}
+
+  ## フロートの配置条件（H指定には適用されない）
+  - \renewcommand{\topfraction}{0.95}       # ページ上部のフロートの最大占有率
+  - \renewcommand{\bottomfraction}{0.95}    # ページ下部のフロートの最大占有率
+  - \renewcommand{\textfraction}{0.05}      # 本文の最小占有率
+  - \renewcommand{\floatpagefraction}{0.85} # フロート専用ページの最小占有率
+  - \setcounter{topnumber}{10}              # ページ上部のフロートの最大数
+  - \setcounter{bottomnumber}{10}           # ページ下部のフロートの最大数
+  - \setcounter{totalnumber}{20}            # 本文ページ内のフロートの最大数
+
+  ## 図表と本文の間隔
+  - \setlength{\floatsep}{0em}              # ページ上部・下部のフロート同士の間隔
+  - \setlength{\textfloatsep}{0em}          # ページ上部・下部のフロートと本文の間隔
+  - \setlength{\intextsep}{1em plus 2em minus 0.2em} # 本文中の図表の上下の余白（h・H）
+
+  ## フロート専用ページの配置（上詰め）
+  - |
+    ```{=latex}
+      \makeatletter
+      \setlength{\@fptop}{0em}              % 最初のフロートの上の余白
+      \setlength{\@fpsep}{\intextsep}       % フロート同士の間隔
+      \setlength{\@fpbot}{0em plus 1fill}   % 最後のフロートの下の伸縮する余白
+      \makeatother
+    ```
+  # ----------------------------------------------------------
+  
+  # ----------------------------------------------------------
+  # ページを横置きにするコマンドを定義：\blandscapeで開始、\elandscapeで戻す
+  # PandocがRmakdownからLatexに変換する際にRmarkdown内にLatex環境があると環境内部を解釈しない
+  # 例えば\begin{landscape}でlandscape環境を作るとその内部では「# 見出し」の部分がLatexのsectionに変換されない
+  # そのためトリックとして\begin{landscape}を「\blandscape」と再定義してLatex環境ではないように見せる
+  - \usepackage{pdflscape}
+  
+  ## 回転方向の調整：デフォルトでは横向ページの左側にページ番号が表示される（左側が縦向時の下）となるのを逆転させる
+  ## 両面印刷時に表裏でページ番号の位置が逆転するため注意
+  # - \usepackage{graphicx}
+  # - \usepackage{etoolbox}
+  ## % Rotate the page contents by -90° (clockwise)
+  # - \makeatletter
+  # - \patchcmd{\LS@rot}
+  #     {\rotatebox{90}}
+  #     {\rotatebox{-90}}
+  #     {}{\GenericError{}{Failed to patch \string\LS@rot}{}{}}
+  ## % Tell the PDF viewer to rotate the page +90°
+  # - \patchcmd{\landscape}
+  #     {\PLS@Rotate{90}}
+  #     {\PLS@Rotate{270}}
+  #     {}{\GenericError{}{Failed to patch \string\landscape}{}{}}
+  # - \makeatother
+  
+  # RMarkdown用コマンドの設定
+  - \newcommand{\blandscape}{\begin{landscape}}
+  - \newcommand{\elandscape}{\end{landscape}}
+  # ----------------------------------------------------------
+
+  # ----------------------------------------------------------
+  # 段組みの設定（multicolまたはparacolのいずれかを使用）
+  # \begin・\endを直接記述するとPandocが環境内部を生のLaTeXとして扱い、
+  # Markdownの見出しやリスト等が変換されないため、開始・終了コマンドを独自定義する
+  
+  ## multicol：通常の段組み（文章が左の段から右の段へ自動的に流れる）
+  # - \usepackage{multicol}
+  # - \newcommand{\bmulticols}[1][2]{\begin{multicols}{#1}}
+  # - \newcommand{\emulticols}{\end{multicols}}
+  # \bmulticols    ：2段組みを開始（デフォルト）
+  # \bmulticols[3] ：3段組みを開始
+  # \columnbreak   ：強制的に次の段へ移動
+  # \emulticols    ：段組みを終了（各段の高さを均等化）
+
+  ## paracol：並列型の段組み（各段を独立して操作・同期できる）
+  # - \usepackage{paracol}
+  # - \newcommand{\bmulticols}[1][2]{\begin{paracol}{#1}}
+  # - \newcommand{\emulticols}{\end{paracol}}
+  # \bmulticols       ：2段組みを開始（デフォルト）
+  # \bmulticols[3]    ：3段組みを開始
+  # \switchcolumn     ：次の段へ切り替え
+  # \switchcolumn[0]  ：第1段へ切り替え（段番号は0から始まる）
+  # \switchcolumn[1]  ：第2段へ切り替え
+  # \switchcolumn*    ：各段の垂直位置を同期して次の段へ切り替え
+  # \switchcolumn[0]* ：各段の垂直位置を同期して第1段へ切り替え
+  # \emulticols       ：段組みを終了
+
+  ## paracolのカウンタ設定（段を切り替えても番号を連続させる）
+  # - \globalcounter{section}
+  # - \globalcounter{subsection}
+  # - \globalcounter{subsubsection}
+  # - \globalcounter{figure}
+  # - \globalcounter{table}
+  # - \globalcounter{equation}
+
+  ## 段組み共通の寸法設定
+  # - \setlength{\columnsep}{2em}       # 段と段の間隔
+  # - \setlength{\columnseprule}{0pt}   # 段間の境界線の太さ（0ptで非表示）
+
+  ## multicol固有の設定
+  # - \setlength{\multicolsep}{0.5\baselineskip} # 段組み全体の前後の余白
+
+  ## paracol固有の設定
+  # - \columnratio{0.6} # 左右の段の幅の比率（2段組みの場合は60:40）
+  # ----------------------------------------------------------
+  
+  
+  # ----------------------------------------------------------
+  # ヘッダ・フッタのカスタマイズ
+  # - \usepackage{fancyhdr}
+  # - \usepackage{extramarks} # マークの取得方法を拡張
+
+  ## ページスタイルの設定
+  # - \pagestyle{fancy}
+  # - \fancyhf{} # 既存のヘッダ・フッタの設定をクリアする：全面的にfancyで設定する場合に利用
+  # タイトルページ等にも適用する場合は本文中で \thispagestyle{fancy} を指定
+
+  ## 見出し番号と見出し文字列をマークに登録
+  # - \renewcommand{\sectionmark}[1]{\markboth{\thesection.\ {#1}}{}}
+  # - \renewcommand{\subsectionmark}[1]{\markright{\thesubsection.\ {#1}}}
+
+  ## ヘッダの配置（L：左、C：中央、R：右）
+  # - \fancyhead[L]{\textsf{\leftmark}}  # 最後の左マーク（章）
+  # - \fancyhead[R]{\textsf{\rightmark}} # 最初の右マーク（節）
+
+  ## マークの取得方法の変更例
+  # - \fancyhead[L]{\textsf{\firstleftmark}}  # 最初の左マーク
+  # - \fancyhead[L]{\textsf{\lastleftmark}}   # 最後の左マーク
+  # - \fancyhead[R]{\textsf{\firstrightmark}} # 最初の右マーク
+  # - \fancyhead[R]{\textsf{\lastrightmark}}  # 最後の右マーク
+  # マークがないページでは前ページの値が引き継がれる場合がある
+
+  ## フッタの配置（L：左、C：中央、R：右）
+  # - \fancyfoot[C]{\thepage} # 中央にページ番号
+  # - \fancyfoot[L,R]{}       # 左右は空欄
+
+  ## 本文との境界線の太さ（0ptで非表示）
+  # - \renewcommand{\headrulewidth}{0.6pt} # ヘッダ下の境界線
+  # - \renewcommand{\footrulewidth}{0.6pt} # フッタ上の境界線
+
+  ## ヘッダの高さが不足する場合はgeometryのheadheightを調整
+  # ----------------------------------------------------------
+  
+  # ----------------------------------------------------------
+  ## kableExtraに必要なパッケージ読み込み
+  ## 通常はKnit時に自動的に読み込まれるがループ等でrmarkdown::render()から呼ぶ場合に
+  ## 自動ロードできないため書き込んでおく
+  - \usepackage{booktabs}
+  - \usepackage{longtable}
+  - \usepackage{array}
+  - \usepackage{multirow}
+  - \usepackage{wrapfig}
+  - \usepackage{colortbl}
+  - \usepackage{tabu}
+  - \usepackage{threeparttable}
+  - \usepackage{threeparttablex}
+  - \usepackage[normalem]{ulem}
+  - \usepackage{makecell}
+  - \usepackage{xcolor}
+  
+  ## ページネイトをコントロールする為のパッケージ
+  - \usepackage{needspace}
+  ## 以下のコマンドでその位置から指定した長さ分の余白がなければ改ページする
+  ## \Needspace{10\baselineskip}
+  # ----------------------------------------------------------
+  
+  # ----------------------------------------------------------
+  ## kableExtraパッケージで表内の数値の桁そろえを行う設定
+  ## Latexのsiunitxパッケージを利用する
+  - \usepackage{siunitx}
+  ## alignで「d」指定したときにsiunitxで整形するようにする
+  ## !! 設定したalign（ここでは「d」）を使う場合、column_specをその列には使わないこと。列幅は桁数として調整する。
+  ## ブラケット内にsiunitxのオプションを書く。group-separatorは桁区切りのマークなど。
+  - \newcolumntype{d}{S[table-format=3.4, group-separator={,}]}
+  # ----------------------------------------------------------
+  
+  # ----------------------------------------------------------
+  # レイアウト確認：本文に「\layout」を挿入するとレイアウト図を出力
+  #- \usepackage{layout}
+  # ----------------------------------------------------------
+
+  # ----------------------------------------------------------  
+  # jlreqのバグ対策：見出しが入るとリストの要素間間隔がおかしくなるため
+  - |
+    ```{=latex}
+      \makeatletter
+      \newcommand{\FixListParskip}{%
+        \ifnum\@listdepth>0\relax
+          \setlength{\parskip}{\parsep}%
+        \fi
+        \AddToHookNext{para/before}{\FixListParskip}%
+      }
+      \AddToHookNext{para/before}{\FixListParskip}
+      \makeatother
+    ```
+
+## ----------------------------------------------------------
+# Header
+  ## 見通しをよくするためYAMLヘッダのうちヘッダ情報だけ分離する
+  ## title：2行以上の場合は「|」パイプで書く（1行目はパイプのみ。パイプの後に半角スペース）
+
+title: |
+  | タイトル
+date: "`r format(Sys.time(), '%Y/%m/%d')`"
+author: "作成者"
+---
+
+```{cat custom_latex_writer, engine.opts = list(file = "custom_latex_writer.lua", append = FALSE), include=FALSE, cache=FALSE}
+-- ==========================================================
+-- Pandoc Custom LaTeX Writer
+-- ==========================================================
+-- LuaスクリプトでPandocのLatexテンプレートを加工するcustom writerを作成しpandocオプションで読込む
+-- pandoc_argsは「--lua-filter」ではなく変換そのものを担当するので「--to」に指定する
+-- Template()関数がWriter()関数から自動的に呼ばれる：関数がないとNo Templateエラーになる
+-- jlreqドキュメントクラスと相性が悪いmicrotypeを無効化
+-- LuaLaTexでinputencを読み込むと警告が出るため無効化
+-- ----------------------------------------------------------
+-- デフォルトのLaTeXテンプレートを取得
+function Template()
+  return pandoc.template.default("latex")
+end
+-- 連続する本文段落の間に余白を挿入
+-- プリアンブルの「\ParagraphSep」コマンドを差し込む：調整はコマンドのパラメータで行う
+local function AddParagraphSpacing(doc)
+  local blocks = pandoc.List()
+  for i, block in ipairs(doc.blocks) do
+    if i > 1 and block.t == "Para" and doc.blocks[i - 1].t == "Para" then
+      blocks:insert(pandoc.RawBlock("latex", "\\ParagraphSep"))
+    end
+    blocks:insert(block)
+  end
+  doc.blocks = blocks
+  return doc
+end
+-- ----------------------------------------------------------
+-- LaTeXプリアンブルの加工（不要なパッケージ・自動補正の無効化）
+local function CustomizePreamble(latex_content)
+  -- プリアンブルと本文を分離
+  local pos = latex_content:find("\n[ \t]*\\begin{document}")
+  if not pos then return latex_content end
+  local preamble = latex_content:sub(1, pos)
+  local body = latex_content:sub(pos + 1)
+  -- 無効化するパッケージ
+  local disabled_packages = {microtype = true, inputenc = true}
+  -- プリアンブルを1行ずつ処理
+  preamble = preamble:gsub("[^\r\n]+", function(line)
+    -- RMarkdownによる日付の余白補正を回避
+    if line == "\\author{}" then return line .. "%" end
+    -- 判定時には行末のコメントを除外
+    local code = line:gsub("%%.*$", "")
+    -- usepackageからパッケージ名を取得
+    -- オプションあり・なしの両方に対応
+    local package = code:match("^%s*\\usepackage%s*%b[]%s*{([^{}]+)}%s*$") or code:match("^%s*\\usepackage%s*{([^{}]+)}%s*$")
+    -- 指定されたパッケージを無効化
+    if package and disabled_packages[package] then return "% " .. line end
+    -- microtypeの関連コマンドを無効化
+    if code:match("^%s*\\UseMicrotypeSet%s*%b[]%s*%b{}%s*$") or code:match("^%s*\\UseMicrotypeSet%s*%b{}%s*$") then
+      return "% " .. line
+    end
+    return line
+  end)
+  return preamble .. body
+end
+-- ----------------------------------------------------------
+-- カスタムLaTeX Writer
+function Writer(doc, opts)
+  -- PandocのASTを加工：連続する本文段落間に余白を挿入：デフォルトは適用しない
+  -- doc = AddParagraphSpacing(doc)
+  -- 標準のLaTeX Writerで変換
+  local latex_content = pandoc.write(doc, "latex", opts)
+  -- プリアンブルを加工
+  return CustomizePreamble(latex_content)
+end
+```
+
+```{r setup, include=FALSE}
+# チャンクの全体設定
+knitr::opts_chunk$set(
+  echo = FALSE,    # コードを表示しない
+  warning = FALSE, # 警告を文書に出力しない
+  message = FALSE, # メッセージを文書に出力しない
+  cache = FALSE,   # チャンクの実行結果をキャッシュしない
+
+  fig.pos = "H",        # figure環境の配置位置（H：強制固定）
+  fig.align = "center", # 図の中央揃え
+  fig.cap = "",         # キャプションなしでもfigure環境を生成
+  out.extra = "",       # LaTeX用plot hookの使用を確保
+
+  # 図の標準寸法（単位：インチ）
+  # 横幅は本文の版面幅170mmに合わせる
+  # 個別のチャンクではfig.width、fig.height、fig.aspで調整
+  fig.width = 6.69,
+  fig.height = 4.00
+)
+
+# 出力形式に応じて描画デバイスを設定
+if (knitr::is_latex_output()) {
+  # LaTeX・Beamer：ベクター形式のPDF
+  knitr::opts_chunk$set(
+    dev = "cairo_pdf",
+    dev.args = list(family = "Noto Sans CJK JP")
+  )
+} else {
+  # その他の出力形式・対話的実行：PNG
+  knitr::opts_chunk$set(
+    dpi = 300,
+    dev = "png",
+    dev.args = list(
+      type = "cairo-png",
+      family = "Noto Sans CJK JP"
+    )
+  )
+}
+
+# ggplotのデフォルト設定の調整
+## 全体の基準となるフォントファミリとサイズ
+ggplot2::theme_set(ggplot2::theme_grey(base_size = 10, base_family = "Noto Sans CJK JP"))
+
+```
+
+```{r packages, include=FALSE}
+library(tidyverse)
+library(tinytable)
+library(kableExtra)
+options(knitr.kable.NA = "")
+
+```
+
+# 本文
+
