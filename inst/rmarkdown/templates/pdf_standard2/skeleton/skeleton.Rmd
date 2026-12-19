@@ -872,7 +872,7 @@ if (knitr::is_latex_output()) {
   # LaTeX・Beamer：ベクター形式のPDF
   knitr::opts_chunk$set(
     dev = "cairo_pdf",
-    dev.args = list(family = "Noto Sans CJK JP")
+    dev.args = list(family = "Zen Kaku Gothic New")
   )
 } else {
   # その他の出力形式・対話的実行：PNG
@@ -881,14 +881,14 @@ if (knitr::is_latex_output()) {
     dev = "png",
     dev.args = list(
       type = "cairo-png",
-      family = "Noto Sans CJK JP"
+      family = "Zen Kaku Gothic New"
     )
   )
 }
 
 # ggplotのデフォルト設定の調整
 ## 全体の基準となるフォントファミリとサイズ
-ggplot2::theme_set(ggplot2::theme_grey(base_size = 10, base_family = "Noto Sans CJK JP"))
+ggplot2::theme_set(ggplot2::theme_grey(base_size = 10, base_family = "Zen Kaku Gothic New"))
 
 ```
 
