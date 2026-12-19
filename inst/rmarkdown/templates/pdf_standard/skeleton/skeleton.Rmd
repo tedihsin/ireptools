@@ -136,11 +136,11 @@ header-includes:
   - |
     ```{=latex}
       \setmainfont[
-        UprightFont    = * Regular,     % 通常書体（* は末尾で指定するフォント名）
-        BoldFont       = * Bold,        % 太字書体
-        ItalicFont     = * Italic,      % イタリック書体
-        BoldItalicFont = * Bold Italic  % 太字イタリック書体
-      ]{Noto Serif}                     % 基準となるフォントファミリ
+        UprightFont    = * Regular,       % 通常書体（* は末尾で指定するフォント名）
+        BoldFont       = * Medium,        % 太字書体
+        ItalicFont     = * Italic,        % イタリック書体
+        BoldItalicFont = * Medium Italic  % 太字イタリック書体
+      ]{Noto Serif}                       % 基準となるフォントファミリ
     ```
   ## 欧文・明朝系（Variableフォント用）
   # - |
@@ -154,11 +154,11 @@ header-includes:
   - |
     ```{=latex}
       \setsansfont[
-        UprightFont    = * Regular,     % 通常書体（* は末尾で指定するフォント名）
-        BoldFont       = * Bold,        % 太字書体
-        ItalicFont     = * Italic,      % イタリック書体
-        BoldItalicFont = * Bold Italic  % 太字イタリック書体
-      ]{Noto Sans}                      % 基準となるフォントファミリ
+        UprightFont    = * Regular,       % 通常書体（* は末尾で指定するフォント名）
+        BoldFont       = * Medium,        % 太字書体
+        ItalicFont     = * Italic,        % イタリック書体
+        BoldItalicFont = * Medium Italic  % 太字イタリック書体
+      ]{Noto Sans}                        % 基準となるフォントファミリ
     ```
   ## 欧文・ゴシック系（Variableフォント用）
   # - |
@@ -213,10 +213,10 @@ header-includes:
         YokoFeatures       = {JFM=jlreq},               % 横組み用フォントメトリック（jlreq準拠）
         TateFeatures       = {JFM=jlreqv},              % 縦組み用フォントメトリック（jlreq準拠）
         UprightFont        = * Regular,                 % 通常書体（* は末尾で指定するフォント名）
-        BoldFont           = {Noto Sans CJK JP Bold},   % 太字書体
+        BoldFont           = {Noto Sans CJK JP Medium}, % 太字書体
         ItalicFont         = {Noto Sans CJK JP},        % イタリック書体
         ItalicFeatures     = {FakeSlant = 0.33},        % 疑似イタリック（傾斜の程度）
-        BoldItalicFont     = {Noto Sans CJK JP Bold},   % 太字イタリック書体
+        BoldItalicFont     = {Noto Sans CJK JP Medium}, % 太字イタリック書体
         BoldItalicFeatures = {FakeSlant = 0.33}         % 疑似イタリック（太字書体を傾斜）
         % BoldFeatures     = {FakeBold = 2},            % 疑似太字（数値が大きいほど太くなる）
         % BoldItalicFeatures = {FakeBold = 2, FakeSlant = 0.33} % 疑似太字と疑似イタリックの併用
@@ -248,7 +248,7 @@ header-includes:
   ## 各要素の前後に挿入するコマンドを書くことで調整する
   - \usepackage{titling}
   ## タイトルの書式設定
-  - \pretitle{\begin{center}\fontsize{13pt}{14.5pt}\selectfont\sffamily}
+  - \pretitle{\begin{center}\fontsize{13pt}{14.5pt}\selectfont\sffamily\bfseries}
   - \posttitle{\par\end{center}\vspace{1.2em}}
   ## titlingパッケージはサブタイトルをサポートしないのでsubtitleを定義
   ## posttitleにサブタイトルを配置する：上でタイトルの書式設定をした場合にコマンドの整合性に注意
@@ -257,7 +257,7 @@ header-includes:
   - \newcommand{\subtitle}[1]{
       \posttitle{
         \par\end{center}
-        \begin{center}\fontsize{12pt}{13pt}\selectfont#1\end{center}
+        \begin{center}\fontsize{12pt}{13pt}\selectfont\sffamily\bfseries#1\end{center}
         \vspace{1.3em}
       }
     }
@@ -324,30 +324,30 @@ header-includes:
     ```{=latex}
       % 第1レベル（章）
       \DeclareBlockHeading{section}{1}{
-        font = {\fontsize{11.5pt}{12pt}\selectfont\sffamily}, % 文字サイズ・行送り・書体
-        label_format = {\thesection.},                      % 見出し番号の書式
-        after_label_space = {0.5em},                        % 番号と見出し文字列の間隔
-        second_heading_text_indent = {0em},                 % 折り返し行の追加字下げ
-        before_space = {1\baselineskip},                    % 見出し前の余白
-        after_space = {0.5\baselineskip}                    % 見出し後の余白
+        font = {\fontsize{11.5pt}{12pt}\selectfont\sffamily\bfseries},  % 文字サイズ・行送り・書体
+        label_format = {\thesection.},                                  % 見出し番号の書式
+        after_label_space = {0.5em},                                    % 番号と見出し文字列の間隔
+        second_heading_text_indent = {0em},                             % 折り返し行の追加字下げ
+        before_space = {1\baselineskip},                                % 見出し前の余白
+        after_space = {0.5\baselineskip}                                % 見出し後の余白
       }
       % 第2レベル（節）
       \DeclareBlockHeading{subsection}{2}{
-        font = {\fontsize{11pt}{11pt}\selectfont\sffamily}, % 文字サイズ・行送り・書体
-        label_format = {\thesubsection.},                   % 見出し番号の書式
-        after_label_space = {0.5em},                        % 番号と見出し文字列の間隔
-        second_heading_text_indent = {0em},                 % 折り返し行の追加字下げ
-        before_space = {0.7\baselineskip},                  % 見出し前の余白
-        after_space = {0.5\baselineskip}                    % 見出し後の余白
+        font = {\fontsize{11pt}{11pt}\selectfont\sffamily\bfseries},    % 文字サイズ・行送り・書体
+        label_format = {\thesubsection.},                               % 見出し番号の書式
+        after_label_space = {0.5em},                                    % 番号と見出し文字列の間隔
+        second_heading_text_indent = {0em},                             % 折り返し行の追加字下げ
+        before_space = {0.7\baselineskip},                              % 見出し前の余白
+        after_space = {0.5\baselineskip}                                % 見出し後の余白
       }
       % 第3レベル（項）
       \DeclareBlockHeading{subsubsection}{3}{
-        font = {\fontsize{11pt}{11pt}\selectfont\sffamily}, % 文字サイズ・行送り・書体
-        label_format = {\thesubsubsection.},                % 見出し番号の書式
-        after_label_space = {0.5em},                        % 番号と見出し文字列の間隔
-        second_heading_text_indent = {0em},                 % 折り返し行の追加字下げ
-        before_space = {0.7\baselineskip},                  % 見出し前の余白
-        after_space = {0.5\baselineskip}                    % 見出し後の余白
+        font = {\fontsize{11pt}{11pt}\selectfont\sffamily},             % 文字サイズ・行送り・書体
+        label_format = {\thesubsubsection.},                            % 見出し番号の書式
+        after_label_space = {0.5em},                                    % 番号と見出し文字列の間隔
+        second_heading_text_indent = {0em},                             % 折り返し行の追加字下げ
+        before_space = {0.7\baselineskip},                              % 見出し前の余白
+        after_space = {0.5\baselineskip}                                % 見出し後の余白
       }
     ```
 
@@ -496,7 +496,7 @@ header-includes:
   - |
     ```{=latex}
       \setlist[description]{
-        font = \sffamily\bfseries,
+        font = \sffamily\mdseries,
         style = multiline,
         labelindent = 1em,
         labelwidth = 5em,
@@ -567,6 +567,17 @@ header-includes:
   # ----------------------------------------------------------
   ## tabularrayのキャプション設定
   - \usepackage{tabularray}
+  # Outerオプションのデフォルト値
+  # 表の上下の余白設定を調整
+  - |
+    ```{=latex}
+      \SetTblrOuter[tblr,talltblr,longtblr]{
+        presep = 0.5\baselineskip,
+        postsep = 0.5\baselineskip,
+        % headsep = 3pt,
+        % footsep = 3pt
+      }
+    ```
   ## ラベル名称と番号の書式
   - \DeclareTblrTemplate{caption-tag}{default}{\tablename\hspace{0.25em}\thetable}
   ## 番号とキャプション本文の区切り

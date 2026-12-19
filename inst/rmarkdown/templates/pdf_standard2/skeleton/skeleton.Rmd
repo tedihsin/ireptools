@@ -220,7 +220,7 @@ header-includes:
   - \newcommand{\subtitle}[1]{
       \posttitle{
         \par\end{center}
-        \begin{center}\fontsize{12pt}{13pt}\selectfont#1\end{center}
+        \begin{center}\fontsize{12pt}{13pt}\selectfont\sffamily\bfseries#1\end{center}
         \vspace{1.3em}
       }
     }
@@ -530,6 +530,17 @@ header-includes:
   # ----------------------------------------------------------
   ## tabularrayのキャプション設定
   - \usepackage{tabularray}
+  # Outerオプションのデフォルト値
+  # 表の上下の余白設定を調整
+  - |
+    ```{=latex}
+      \SetTblrOuter[tblr,talltblr,longtblr]{
+        presep = 0.5\baselineskip,
+        postsep = 0.5\baselineskip,
+        % headsep = 3pt,
+        % footsep = 3pt
+      }
+    ```
   ## ラベル名称と番号の書式
   - \DeclareTblrTemplate{caption-tag}{default}{\tablename\hspace{0.25em}\thetable}
   ## 番号とキャプション本文の区切り
