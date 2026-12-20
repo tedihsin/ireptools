@@ -1,4 +1,4 @@
-name: PDF Report (shippori)
+name: PDF Report (しっぽり明朝)
 description: |
   | PDFレポート生成用標準テンプレート
   | LuaLatex + jlreqドキュメントクラス

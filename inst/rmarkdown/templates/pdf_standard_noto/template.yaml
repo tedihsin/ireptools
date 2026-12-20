@@ -1,4 +1,4 @@
-name: PDF Report (Noto)
+name: PDF Report (Notoフォント)
 description: |
   | PDFレポート生成用標準テンプレート
   | LuaLatex + jlreqドキュメントクラス
