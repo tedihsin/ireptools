@@ -1,4 +1,4 @@
-name: PDF Report (shippori)
+name: PDF Report (游フォント)
 description: |
   | PDFレポート生成用標準テンプレート
   | LuaLatex + jlreqドキュメントクラス
