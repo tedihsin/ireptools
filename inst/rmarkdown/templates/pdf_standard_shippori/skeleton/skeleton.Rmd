@@ -144,7 +144,7 @@ header-includes:
         BoldFont           = {Shippori Mincho OTF Medium},        % 太字書体（明朝からゴシックに切り替え）
         ItalicFont         = {Shippori Mincho OTF},               % イタリック書体
         ItalicFeatures     = {FakeSlant = 0.33},                  % 疑似イタリック（傾斜の程度）
-        BoldItalicFont     = {Zen Kaku Gothic New Medium},        % 太字イタリック書体
+        BoldItalicFont     = {Shippori Mincho OTF Medium},        % 太字イタリック書体
         BoldItalicFeatures = {FakeSlant = 0.33},                  % 疑似イタリック（太字書体を傾斜）
         % BoldFeatures     = {FakeBold = 2},                      % 疑似太字（数値が大きいほど太くなる）
         % BoldItalicFeatures = {FakeBold = 2, FakeSlant = 0.33}   % 疑似太字と疑似イタリックの併用

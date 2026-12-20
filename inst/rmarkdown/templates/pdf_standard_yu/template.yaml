@@ -1,0 +1,6 @@
+name: PDF Report (shippori)
+description: |
+  | PDFレポート生成用標準テンプレート
+  | LuaLatex + jlreqドキュメントクラス
+  | 游フォント
+create_dir: FALSE
