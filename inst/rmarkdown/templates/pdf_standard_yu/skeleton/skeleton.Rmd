@@ -156,10 +156,10 @@ header-includes:
         YokoFeatures       = {JFM=jlreq},                         % 横組み用フォントメトリック（jlreq準拠）
         TateFeatures       = {JFM=jlreqv},                        % 縦組み用フォントメトリック（jlreq準拠）
         UprightFont        = * Regular,                           % 通常書体（* は末尾で指定するフォント名）
-        BoldFont           = {Yu Gothic Medium},                  % 太字書体
+        BoldFont           = {Yu Gothic Bold},                    % 太字書体
         ItalicFont         = {Yu Gothic},                         % イタリック書体
         ItalicFeatures     = {FakeSlant = 0.33},                  % 疑似イタリック（傾斜の程度）
-        BoldItalicFont     = {Yu Gothic Medium},                  % 太字イタリック書体
+        BoldItalicFont     = {Yu Gothic Bold},                    % 太字イタリック書体
         BoldItalicFeatures = {FakeSlant = 0.33},                  % 疑似イタリック（太字書体を傾斜）
         % BoldFeatures     = {FakeBold = 2},                      % 疑似太字（数値が大きいほど太くなる）
         % BoldItalicFeatures = {FakeBold = 2, FakeSlant = 0.33}   % 疑似太字と疑似イタリックの併用
@@ -178,10 +178,10 @@ header-includes:
         YokoFeatures       = {JFM=jlreq},                         % 横組み用フォントメトリック（jlreq準拠）
         TateFeatures       = {JFM=jlreqv},                        % 縦組み用フォントメトリック（jlreq準拠）
         UprightFont        = * Regular,                           % 通常書体（* は末尾で指定するフォント名）
-        BoldFont           = {Yu Gothic Medium},                  % 太字書体（明朝からゴシックに切り替え）
+        BoldFont           = {Yu Gothic Bold},                    % 太字書体（明朝からゴシックに切り替え）
         ItalicFont         = {Yu Mincho},                         % イタリック書体
         ItalicFeatures     = {FakeSlant = 0.33},                  % 疑似イタリック（傾斜の程度）
-        BoldItalicFont     = {Yu Gothic Medium},                  % 太字イタリック書体
+        BoldItalicFont     = {Yu Gothic Bold},                    % 太字イタリック書体
         BoldItalicFeatures = {FakeSlant = 0.33},                  % 疑似イタリック（太字書体を傾斜）
         % BoldFeatures     = {FakeBold = 2},                      % 疑似太字（数値が大きいほど太くなる）
         % BoldItalicFeatures = {FakeBold = 2, FakeSlant = 0.33}   % 疑似太字と疑似イタリックの併用
@@ -193,10 +193,10 @@ header-includes:
         YokoFeatures       = {JFM=jlreq},                         % 横組み用フォントメトリック（jlreq準拠）
         TateFeatures       = {JFM=jlreqv},                        % 縦組み用フォントメトリック（jlreq準拠）
         UprightFont        = * Regular,                           % 通常書体（* は末尾で指定するフォント名）
-        BoldFont           = {Yu Gothic Medium},                  % 太字書体
+        BoldFont           = {Yu Gothic Bold},                    % 太字書体
         ItalicFont         = {Yu Gothic},                         % イタリック書体
         ItalicFeatures     = {FakeSlant = 0.33},                  % 疑似イタリック（傾斜の程度）
-        BoldItalicFont     = {Yu Gothic Medium},                  % 太字イタリック書体
+        BoldItalicFont     = {Yu Gothic Bold},                    % 太字イタリック書体
         BoldItalicFeatures = {FakeSlant = 0.33},                  % 疑似イタリック（太字書体を傾斜）
         % BoldFeatures     = {FakeBold = 2},                      % 疑似太字（数値が大きいほど太くなる）
         % BoldItalicFeatures = {FakeBold = 2, FakeSlant = 0.33}   % 疑似太字と疑似イタリックの併用
