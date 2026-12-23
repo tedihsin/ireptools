@@ -2,5 +2,5 @@ name: PDF Report (しっぽり明朝)
 description: |
   | PDFレポート生成用標準テンプレート
   | LuaLatex + jlreqドキュメントクラス
-  | Shippori明朝＋Zen Kaku Gothic Newフォント
+  | Shippori明朝 + Zen Kaku Gothic Newフォント
 create_dir: FALSE
