@@ -194,7 +194,7 @@ header-includes:
         BoldItalicFeatures = {FakeSlant = 0.33},                  % 疑似イタリック（太字書体を傾斜）
         % BoldFeatures     = {FakeBold = 2},                      % 疑似太字（数値が大きいほど太くなる）
         % BoldItalicFeatures = {FakeBold = 2, FakeSlant = 0.33},  % 疑似太字と疑似イタリックの併用
-      ]{Noto Sans CJK JP }                                        % 基準となるフォントファミリ
+      ]{Noto Sans CJK JP}                                        % 基準となるフォントファミリ
     ```
 
   ## 和文と欧文の空きの調整
