@@ -206,33 +206,58 @@ header-includes:
   # タイトル、著者、日付の書式設定をするパッケージ
   ## 各要素の前後に挿入するコマンドを書くことで調整する
   - \usepackage{titling}
+  ## titling内部の固定的な空きを無効化（原則として変更不要）
+  - |
+    ```{=latex}
+      \makeatletter
+      \patchcmd{\@maketitle} % タイトル上部の固定の空きを無効化
+        {\vskip 2em}
+        {\relax}
+        {}{\PackageWarning{titling-custom}{Top spacing patch failed}}
+      \patchcmd{\@maketitle} % trivlist由来の空きを無効化
+        {\begin{trivlist}}
+        {\setlength{\topsep}{0pt}%
+         \setlength{\partopsep}{0pt}%
+         \begin{trivlist}}
+        {}{\PackageWarning{titling-custom}{List spacing patch failed}}
+      \patchcmd{\@maketitle} % タイトルブロック下部の固定の空きを無効化
+        {\vskip 1.5em}
+        {\relax}
+        {}{\PackageWarning{titling-custom}{Bottom spacing patch failed}}
+      \makeatother
+    ```
+  ## タイトルの上部余白
+  - \setlength{\droptitle}{-0.5\baselineskip}
   ## タイトルの書式設定
-  - \pretitle{\begin{center}\fontsize{13pt}{14.5pt}\selectfont\sffamily\bfseries}
-  - \posttitle{\par\end{center}\vspace{1.2em}}
+  - \pretitle{\centering\fontsize{13pt}{16pt}\selectfont\sffamily\bfseries}
+  - \posttitle{\par}
   ## titlingパッケージはサブタイトルをサポートしないのでsubtitleを定義
   ## posttitleにサブタイトルを配置する：上でタイトルの書式設定をした場合にコマンドの整合性に注意
   ## [1]で引数を受け取り「#1」の位置にサブタイトルの文字を出力
   ## 中央：center、右寄せ：flushright、左寄せ：flushleft
-  - \newcommand{\subtitle}[1]{
-      \posttitle{
-        \par\end{center}
-        \begin{center}\fontsize{12pt}{13pt}\selectfont\sffamily\bfseries#1\end{center}
-        \vspace{1.3em}
+  - |
+    ```{=latex}
+      \newcommand{\subtitle}[1]{
+        \posttitle{
+          \par
+          \vspace{0.2\baselineskip}%
+          \fontsize{12pt}{15pt}\selectfont
+          #1\par
+        }%
       }
-    }
-
-  ## 著者と日付を右寄せ
-  - \preauthor{\begin{flushright}\fontsize{10pt}{11pt}\selectfont}
-  - \postauthor{\par\end{flushright}}
-  - \predate{\begin{flushright}\fontsize{10pt}{11pt}\selectfont}
-  - \postdate{\par\end{flushright}}
-
+    ```
+  ## 著者を右寄せ
+  - \preauthor{\raggedleft\fontsize{10pt}{13pt}\selectfont}
+  - \postauthor{\par}
+  ## 日付を右寄せ
+  - \predate{\raggedleft\fontsize{10pt}{13pt}\selectfont}
+  - \postdate{\par}
+  ## タイトル・サブタイトルから著者までの間隔
+  - \renewcommand{\maketitlehookb}{\vspace{0.8\baselineskip}}
+  ## 著者と日付の間隔
+  - \renewcommand{\maketitlehookc}{\vspace{0\baselineskip}}
   ## タイトル部分と本文の間隔調整
-  - \renewcommand{\maketitlehookd}{\vspace{0em}}
-
-  # タイトル、記名部分のレイアウト修正
-  # 冒頭の空白が大きいので少し余白を減らす
-  - \setlength{\droptitle}{-4em}
+  - \AddToHook{cmd/maketitle/after}{\vspace{0.5\baselineskip}}
   
   ## 日付と著者の順序を入れ替え、未設定の要素は出力しない
   # - \usepackage{etoolbox}
@@ -283,7 +308,7 @@ header-includes:
     ```{=latex}
       % 第1レベル（章）
       \DeclareBlockHeading{section}{1}{
-        font = {\fontsize{11.5pt}{12pt}\selectfont\sffamily\bfseries}, % 文字サイズ・行送り・書体
+        font = {\fontsize{11.5pt}{14.5pt}\selectfont\sffamily\bfseries}, % 文字サイズ・行送り・書体
         label_format = {\thesection.},                      % 見出し番号の書式
         after_label_space = {0.5em},                        % 番号と見出し文字列の間隔
         second_heading_text_indent = {0em},                 % 折り返し行の追加字下げ
@@ -292,21 +317,21 @@ header-includes:
       }
       % 第2レベル（節）
       \DeclareBlockHeading{subsection}{2}{
-        font = {\fontsize{11pt}{11pt}\selectfont\sffamily\bfseries}, % 文字サイズ・行送り・書体
+        font = {\fontsize{11pt}{14pt}\selectfont\sffamily\bfseries}, % 文字サイズ・行送り・書体
         label_format = {\thesubsection.},                   % 見出し番号の書式
         after_label_space = {0.5em},                        % 番号と見出し文字列の間隔
         second_heading_text_indent = {0em},                 % 折り返し行の追加字下げ
         before_space = {0.7\baselineskip},                  % 見出し前の余白
-        after_space = {0.5\baselineskip}                    % 見出し後の余白
+        after_space = {0.4\baselineskip}                    % 見出し後の余白
       }
       % 第3レベル（項）
       \DeclareBlockHeading{subsubsection}{3}{
-        font = {\fontsize{11pt}{11pt}\selectfont\sffamily}, % 文字サイズ・行送り・書体
+        font = {\fontsize{11pt}{14pt}\selectfont\sffamily}, % 文字サイズ・行送り・書体
         label_format = {\thesubsubsection.},                % 見出し番号の書式
         after_label_space = {0.5em},                        % 番号と見出し文字列の間隔
         second_heading_text_indent = {0em},                 % 折り返し行の追加字下げ
-        before_space = {0.7\baselineskip},                  % 見出し前の余白
-        after_space = {0.5\baselineskip}                    % 見出し後の余白
+        before_space = {0.5\baselineskip},                  % 見出し前の余白
+        after_space = {0.3\baselineskip}                    % 見出し後の余白
       }
     ```
 
